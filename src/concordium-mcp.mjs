@@ -99,4 +99,10 @@ export class ConcordiumRegistryClient {
     if (initialMetadata) args.initial_metadata = initialMetadata;
     return this.callTool("build_register", args);
   }
+
+  buildSetAgentUri({ tokenId, agentUri, metadataHashHex, sender }) {
+    const args = { token_id: tokenId, agent_uri: agentUri, sender };
+    if (metadataHashHex) args.metadata_hash_hex = metadataHashHex;
+    return this.callTool("build_set_agent_uri", args);
+  }
 }

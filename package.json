@@ -1,6 +1,6 @@
 {
   "name": "concordium-trusted-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CipherHouse accountable AI agent for the Concordium Trusted Agents Hackathon: CIS-8004/ERC-8004 Agent Registry, x402 payments on Concordium testnet, and verifiable CCDExplorer audit logs.",
   "type": "module",
   "license": "MIT",
@@ -15,6 +15,7 @@
   "scripts": {
     "status": "node src/cli.mjs status",
     "card:verify": "node src/cli.mjs card-verify",
+    "badge:check": "node src/cli.mjs badge-check",
     "register:dry-run": "node src/cli.mjs register-dry-run",
     "x402:discover": "node src/cli.mjs x402-discover",
     "audit:demo": "node src/cli.mjs audit-demo",
@@ -27,5 +28,9 @@
     "erc-8004",
     "cis-8004",
     "hackathon"
-  ]
+  ],
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@scure/bip39": "^2.4.0"
+  }
 }

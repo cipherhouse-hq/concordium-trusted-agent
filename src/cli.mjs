@@ -5,7 +5,9 @@ import { createAuditEntry, verifyAuditChain } from "./audit-log.mjs";
 import { ConcordiumRegistryClient } from "./concordium-mcp.mjs";
 import { discoverCipherHouseX402 } from "./x402-bridge.mjs";
 
-const SAMPLE_TESTNET_SENDER = "3dt3UMPzRASZndjmKpSWgCP2HhmoxZrgs8FDPtZjNHZzj13hhB";
+export const REGISTERED_TESTNET_ACCOUNT = "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P";
+export const REGISTERED_TOKEN_ID = 1726;
+export const REGISTERED_TOKEN_ADDRESS = "JyP9XUPBKKFFfuT9d642p";
 const DEFAULT_CARD_URI =
   "https://raw.githubusercontent.com/cipherhouse-hq/concordium-trusted-agent/main/agent-card.json";
 
@@ -14,10 +16,10 @@ async function main() {
   const client = new ConcordiumRegistryClient({ network: "testnet" });
 
   if (cmd === "status") {
-    const [networkStatus, contractInfo, sample] = await Promise.all([
+    const [networkStatus, contractInfo, agent] = await Promise.all([
       client.networkStatus(),
       client.contractInfo(),
-      client.listAgents({ limit: 1 })
+      client.agentOf(REGISTERED_TOKEN_ID)
     ]);
     console.log(
       JSON.stringify(
@@ -25,7 +27,7 @@ async function main() {
           ok: true,
           networkStatus,
           contractInfo,
-          registeredAgentsOnTestnet: sample.total
+          registeredAgent: agent
         },
         null,
         2
@@ -42,8 +44,31 @@ async function main() {
     return;
   }
 
+  if (cmd === "badge-check") {
+    const badgeId = process.argv[3] || REGISTERED_TOKEN_ADDRESS;
+    const [badge, cardCheck] = await Promise.all([
+      client.checkBadge(badgeId),
+      client.verifyAgentCard(REGISTERED_TOKEN_ID, { fetch: true })
+    ]);
+    console.log(
+      JSON.stringify(
+        {
+          badgeId,
+          badgeValid: badge.badge_valid,
+          cardHashMatch: cardCheck.match,
+          checks: badge.checks,
+          issues: badge.issues || []
+        },
+        null,
+        2
+      )
+    );
+    if (!badge.badge_valid || !cardCheck.match) process.exit(1);
+    return;
+  }
+
   if (cmd === "register-dry-run") {
-    const sender = process.env.CONCORDIUM_TESTNET_ACCOUNT || SAMPLE_TESTNET_SENDER;
+    const sender = process.env.CONCORDIUM_TESTNET_ACCOUNT || REGISTERED_TESTNET_ACCOUNT;
     const agentUri = process.env.AGENT_CARD_URI || DEFAULT_CARD_URI;
     const { card, sha256 } = await loadAgentCard();
     const validation = validateAgentCard(card);
@@ -82,7 +107,7 @@ async function main() {
     const { sha256 } = await loadAgentCard();
     const req1Digest = createHash("sha256").update("GET /v1/pro/tokenguard?chain=base").digest("hex");
     const entry1 = createAuditEntry({
-      agentTokenId: null,
+      agentTokenId: REGISTERED_TOKEN_ID,
       agentCardSha256: sha256,
       action: "x402.quote",
       endpoint: "/v1/pro/tokenguard",
@@ -90,7 +115,7 @@ async function main() {
     });
     const req2Digest = createHash("sha256").update("GET /v1/pro/funding-alpha").digest("hex");
     const entry2 = createAuditEntry({
-      agentTokenId: null,
+      agentTokenId: REGISTERED_TOKEN_ID,
       agentCardSha256: sha256,
       action: "x402.settle.preview",
       endpoint: "/v1/pro/funding-alpha",
@@ -103,7 +128,9 @@ async function main() {
   }
 
   console.error(`Unknown command: ${cmd}`);
-  console.error("Usage: node src/cli.mjs <status|card-verify|register-dry-run|x402-discover|audit-demo>");
+  console.error(
+    "Usage: node src/cli.mjs <status|card-verify|badge-check|register-dry-run|x402-discover|audit-demo>"
+  );
   process.exit(1);
 }
 

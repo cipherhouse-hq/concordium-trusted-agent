@@ -2,6 +2,10 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+export const CONCORDIUM_BADGE_EXTENSION_URI =
+  "https://docs.concordium.com/a2a-extensions/concordium-badge/v1";
+export const CONCORDIUM_TESTNET_CAIP2 = "ccd:4221332d34e1694168c2a0c0b3fd0f27";
+
 const REQUIRED_FIELDS = [
   "type",
   "name",
@@ -12,7 +16,7 @@ const REQUIRED_FIELDS = [
   "services",
   "supportedTrust",
   "capabilities",
-  "concordium"
+  "registrations"
 ];
 
 export async function loadAgentCard(cardPath = path.resolve(process.cwd(), "agent-card.json")) {
@@ -20,6 +24,12 @@ export async function loadAgentCard(cardPath = path.resolve(process.cwd(), "agen
   const card = JSON.parse(raw);
   const sha256 = createHash("sha256").update(raw, "utf8").digest("hex");
   return { raw, card, sha256, cardPath };
+}
+
+export function getConcordiumBadgeExtension(card) {
+  const extensions = card?.capabilities?.extensions;
+  if (!Array.isArray(extensions)) return null;
+  return extensions.find((ext) => ext?.uri === CONCORDIUM_BADGE_EXTENSION_URI) || null;
 }
 
 export function validateAgentCard(card) {
@@ -46,12 +56,20 @@ export function validateAgentCard(card) {
     errors.push('supportedTrust must include "concordium-verified-id"');
   }
 
-  if (card.concordium?.network !== "testnet") {
-    errors.push(`Expected concordium.network="testnet" for hackathon builds, got "${card.concordium?.network}"`);
-  }
-
-  if (card.concordium?.contracts?.cis8004 !== "12802,0") {
-    errors.push(`Expected testnet CIS-8004 contract "12802,0", got "${card.concordium?.contracts?.cis8004}"`);
+  const badge = getConcordiumBadgeExtension(card);
+  if (!badge) {
+    errors.push(`Missing A2A Concordium badge extension (${CONCORDIUM_BADGE_EXTENSION_URI})`);
+  } else {
+    const p = badge.params || {};
+    if (!String(p.tokenAddress || "").startsWith(`${CONCORDIUM_TESTNET_CAIP2}/cis-2:`)) {
+      errors.push("Badge params.tokenAddress must be a Concordium testnet CAIP-19 CIS-2 address");
+    }
+    if (!String(p.owner?.account || "").startsWith(`${CONCORDIUM_TESTNET_CAIP2}:`)) {
+      errors.push("Badge params.owner.account must be a Concordium testnet CAIP-10 account");
+    }
+    if (p.contracts?.cis8004 !== `${CONCORDIUM_TESTNET_CAIP2}:12802.0`) {
+      errors.push(`Expected testnet CIS-8004 contract "${CONCORDIUM_TESTNET_CAIP2}:12802.0"`);
+    }
   }
 
   return { valid: errors.length === 0, errors };

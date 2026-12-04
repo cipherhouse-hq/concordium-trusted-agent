@@ -46,11 +46,22 @@ Concordium's announcement highlights bringing an **existing live agent/API** and
 2. **Sponsored x402 Payment on Testnet:** Negotiate an HTTP 402 payment challenge and settle on Concordium testnet with sponsored fees.
 3. **Verifiable On-Chain Audit Log:** Emit a deterministic, hash-chained audit record (agent token ID, request digest, payment tx hash, timestamp) anchored on Concordium testnet and inspectable on CCDExplorer (`https://ccdexplorer.io/testnet`).
 
+## Live Testnet Transactions (`v0.2.0`)
+
+- **Mock-ID Testnet Account:** `478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P` (Concordium Test IDP Personal, zero real KYC)
+- **Minted CIS-8004 Agent:** Token `#1726` on `<12802, 0>`, canonical CIS-2 badge `JyP9XUPBKKFFfuT9d642p`
+- **Live Badge Check:** https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XUPBKKFFfuT9d642p
+- **Transactions:**
+  1. Account creation: `dc61dbd739d6950cc83a5266082bfc69da3f3894fb6e266250d767df54d826fd` — [CCDExplorer](https://ccdexplorer.io/testnet/transaction/dc61dbd739d6950cc83a5266082bfc69da3f3894fb6e266250d767df54d826fd) | [CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=dc61dbd739d6950cc83a5266082bfc69da3f3894fb6e266250d767df54d826fd)
+  2. Free faucet CCD (20,000 CCD): `f0ed7e55b90235a63d6c44236e0f3c8689c949a18c3b4c52c4780f8401e46d53` — [CCDExplorer](https://ccdexplorer.io/testnet/transaction/f0ed7e55b90235a63d6c44236e0f3c8689c949a18c3b4c52c4780f8401e46d53) | [CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=f0ed7e55b90235a63d6c44236e0f3c8689c949a18c3b4c52c4780f8401e46d53)
+  3. CIS-8004 `register` (mint `#1726`): `b46c73455dce4105f35e79105df8b890a8acfc6358f20e336f8749aadd6ee5e7` — [CCDExplorer](https://ccdexplorer.io/testnet/transaction/b46c73455dce4105f35e79105df8b890a8acfc6358f20e336f8749aadd6ee5e7) | [CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=b46c73455dce4105f35e79105df8b890a8acfc6358f20e336f8749aadd6ee5e7)
+  4. CIS-8004 `setAgentURI` (pin A2A badge, immutable commit SHA): `3bbf223914e75fc2535eeb9f297c32fa3052626105cc33398a2dab2e6fec4794` — [CCDExplorer](https://ccdexplorer.io/testnet/transaction/3bbf223914e75fc2535eeb9f297c32fa3052626105cc33398a2dab2e6fec4794) | [CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=3bbf223914e75fc2535eeb9f297c32fa3052626105cc33398a2dab2e6fec4794)
+
 ## Delivery Plan to 2026-12-09 18:00 KST
 
 | Target Date (KST) | Milestone | Status |
 |---|---|---|
 | **2026-12-04 (v0.1.0)** | Public repo, `docs/HACKATHON.md`, ERC-8004/CIS-8004 `agent-card.json`, live Concordium testnet MCP client, `build_register` dry-run, x402 discovery bridge, hash-chained audit log builder, smoke tests, `v0.1.0` prerelease | **Done (v0.1.0)** |
-| **2026-12-05 – 2026-12-06 (v0.2.0)** | Create local testnet wallet (mock ID provider, free faucet CCD), mint CIS-8004 agent NFT on `<12802, 0>`, bind SHA-256 card hash, verify via `check_badge` & `verify_agent_card` | Next |
-| **2026-12-07 – 2026-12-08 (v0.3.0)** | End-to-end x402 Concordium testnet sponsored-fee payment + on-chain audit memo tx verifiable on CCDExplorer testnet | Planned |
+| **2026-12-04 (v0.2.0)** | Created local mock-ID testnet account (`478a1QXR...`), claimed 20,000 free faucet CCD, minted CIS-8004 agent `#1726` on `<12802, 0>`, pinned A2A Verified-by-Concordium badge (`JyP9XUPBKKFFfuT9d642p`) via `setAgentURI`, verified via `check_badge` & `verify_agent_card` | **Done (v0.2.0)** |
+| **2026-12-07 – 2026-12-08 (v0.3.0)** | End-to-end x402 Concordium testnet sponsored-fee payment + on-chain audit memo tx verifiable on CCDExplorer testnet | Next |
 | **2026-12-09 18:00 KST (v1.0.0)** | Live demo script, CCDExplorer testnet links in README, <3-minute walkthrough video, mainnet production plan, final submission readiness | Planned |
