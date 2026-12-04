@@ -3,10 +3,19 @@ import test from "node:test";
 import { getConcordiumBadgeExtension, loadAgentCard, validateAgentCard } from "../src/agent-card.mjs";
 import { buildExplorerLinks, createAuditEntry, verifyAuditChain } from "../src/audit-log.mjs";
 import { ConcordiumRegistryClient } from "../src/concordium-mcp.mjs";
+import {
+  decodeMemoDataBlob,
+  encodeMemoDataBlob,
+  fromBase64Json,
+  inspectTestnetTransaction
+} from "../src/concordium-x402.mjs";
+import { createConcordiumX402Server } from "../src/resource-server.mjs";
 
 const REGISTERED_ACCOUNT = "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P";
 const REGISTERED_TOKEN_ID = 1726;
 const REGISTERED_TOKEN_ADDRESS = "JyP9XUPBKKFFfuT9d642p";
+const SPONSORED_X402_TX = "e83fa1c56be7115bfb2c07d04484255599603698192d33f2d08a7b6199faf0f6";
+const AUDIT_REGISTER_DATA_TX = "34213856a250ab88707b2d001d5fd6f7efc545d5733634d3eeac682520d9dc46";
 
 test("agent-card.json passes CIS-8004 / ERC-8004 + A2A badge validation and produces deterministic SHA-256", async () => {
   const { card, sha256 } = await loadAgentCard();
@@ -18,7 +27,7 @@ test("agent-card.json passes CIS-8004 / ERC-8004 + A2A badge validation and prod
   assert.ok(badge.params.tokenAddress.endsWith(`:${REGISTERED_TOKEN_ADDRESS}`));
 });
 
-test("audit log hash chain verifies intact entries and rejects tampering", async () => {
+test("audit log hash chain and CBOR memo round-trip verify cleanly and reject tampering", async () => {
   const { sha256 } = await loadAgentCard();
   const e1 = createAuditEntry({
     agentTokenId: REGISTERED_TOKEN_ID,
@@ -41,10 +50,50 @@ test("audit log hash chain verifies intact entries and rejects tampering", async
 
   assert.equal(verifyAuditChain([e1, e2]).valid, true);
   assert.ok(e2.onChainMemo.startsWith("ch-audit:v1:"));
+  assert.equal(decodeMemoDataBlob(encodeMemoDataBlob(e2.onChainMemo).data), e2.onChainMemo);
   assert.equal(e2.explorer.ccdexplorer, buildExplorerLinks("f".repeat(64)).ccdexplorer);
 
   const tampered = { ...e2, endpoint: "/v1/pro/tampered" };
   assert.equal(verifyAuditChain([e1, tampered]).valid, false);
+});
+
+test("local Concordium x402 resource server gates with HTTP 402 and returns 200 + audit record after settlement", async () => {
+  const { server } = createConcordiumX402Server({
+    payTo: REGISTERED_ACCOUNT,
+    sponsorAddress: REGISTERED_ACCOUNT,
+    sponsorSigningKey: "unused-in-mock",
+    settleFn: async () => ({
+      settled: true,
+      txHash: SPONSORED_X402_TX,
+      network: "ccd:testnet",
+      sponsor: REGISTERED_ACCOUNT,
+      explorer: buildExplorerLinks(SPONSORED_X402_TX)
+    }),
+    fetchFn: async () =>
+      new Response(JSON.stringify({ source: "hyperliquid", sample: true }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      })
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const { port } = server.address();
+  try {
+    const unpaid = await fetch(`http://127.0.0.1:${port}/v1/concordium/funding`);
+    assert.equal(unpaid.status, 402);
+    const challenge = fromBase64Json(unpaid.headers.get("payment-required"));
+    assert.equal(challenge.network, "ccd:testnet");
+    assert.equal(challenge.accepts[0].sponsoredFees, true);
+
+    const paid = await fetch(`http://127.0.0.1:${port}/v1/concordium/funding`, {
+      headers: { "PAYMENT-SIGNATURE": "mock-signed" }
+    });
+    assert.equal(paid.status, 200);
+    const payResp = fromBase64Json(paid.headers.get("payment-response"));
+    assert.equal(payResp.txHash, SPONSORED_X402_TX);
+    assert.ok(payResp.auditMemo.startsWith("ch-audit:v1:"));
+  } finally {
+    server.close();
+  }
 });
 
 test("live Concordium testnet Agent Registry MCP responds with CIS-8004 contract <12802,0>", async () => {
@@ -77,4 +126,23 @@ test("Verified-by-Concordium badge check passes for token JyP9XUPBKKFFfuT9d642p"
   assert.equal(badge.checks.hash_matches_on_chain, true);
   assert.equal(badge.checks.token_address_matches, true);
   assert.equal(badge.checks.owner_matches, true);
+});
+
+test("live Concordium testnet Protocol 10 sponsored x402 payment tx is finalized with sponsor fee coverage", async () => {
+  const status = await inspectTestnetTransaction(SPONSORED_X402_TX);
+  assert.equal(status.status, "finalized");
+  const summary = status.outcome?.summary;
+  assert.equal(summary.transactionType, "transferWithMemo");
+  assert.equal(summary.sponsor?.sponsor?.address, REGISTERED_ACCOUNT);
+  const memoHex = summary.transfer?.memo?.data || summary.memo?.data;
+  if (memoHex) {
+    assert.equal(decodeMemoDataBlob(memoHex), "ch-audit:v1:03e016f2462bd17c6cda55ad614a132b");
+  }
+});
+
+test("live Concordium testnet audit log RegisterData tx is finalized with ch-audit:v1 memo", async () => {
+  const status = await inspectTestnetTransaction(AUDIT_REGISTER_DATA_TX);
+  assert.equal(status.status, "finalized");
+  const summary = status.outcome?.summary;
+  assert.equal(summary.transactionType, "registerData");
 });

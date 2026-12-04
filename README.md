@@ -2,22 +2,25 @@
 
 An accountable AI agent that wraps the live [CipherHouse x402 API](https://cipherhouse-x402-api.pages.dev) with a Concordium testnet CIS-8004 / ERC-8004 Agent Card, a Verified-by-Concordium badge, sponsored-fee x402 payments, and verifiable on-chain audit logs. Built for the [Concordium Trusted Agents Hackathon](https://www.encodeclub.com/programmes/concordium-trusted-agents-hackathon) (Encode Club x Concordium) using Concordium testnet only ($0 spend, free faucet CCD, mock identity provider only).
 
-> **Status:** Work in progress (`v0.2.0` pre-release — **live on Concordium testnet**, CIS-8004 token `#1726` / badge `JyP9XUPBKKFFfuT9d642p`). Official hackathon submission deadline: **2026-12-09 23:59 UTC (2026-12-10 08:59 KST)**; CipherHouse target completion: **2026-12-09 18:00 KST**. See [docs/HACKATHON.md](./docs/HACKATHON.md) for full rules, judging criteria, and the delivery schedule.
+> **Status:** Work in progress (`v0.3.0` pre-release — **full end-to-end flow live on Concordium testnet**: CIS-8004 agent `#1726`, Verified-by-Concordium badge `JyP9XUPBKKFFfuT9d642p`, Protocol 10 sponsored-fee x402 settlement with 0 CCD client gas, and verifiable `ch-audit:v1` on-chain audit memos). Official hackathon submission deadline: **2026-12-09 23:59 UTC (2026-12-10 08:59 KST)**; CipherHouse target completion: **2026-12-09 18:00 KST**. See [docs/HACKATHON.md](./docs/HACKATHON.md) for full rules, judging criteria, and the delivery schedule.
 
-## Live Concordium Testnet Evidence (`v0.2.0`)
+## Live Concordium Testnet Evidence (`v0.3.0`)
 
-- **Testnet Account (Mock Identity Provider — Test IDP Personal):** `478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P`
+- **Sponsor / Facilitator & Agent Owner Account (Mock IDP):** `478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P`
+- **Calling AI Agent Client Account (Mock IDP, `credNumber: 1`):** `3SHb8NoTkQgji3jTcw3dkH7vvY48pQ4PATENdLHw3ukVerXDWf`
 - **CIS-8004 Agent Registry Contract:** `<12802, 0>` (`ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0`)
-- **Minted Agent Token ID:** `1726`
-- **Canonical Badge Token Address (CIS-2):** `JyP9XUPBKKFFfuT9d642p`
+- **Minted Agent Token ID:** `1726` | **Canonical Badge Address (CIS-2):** `JyP9XUPBKKFFfuT9d642p`
 - **Live Badge Verification Endpoint:** https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XUPBKKFFfuT9d642p
 
 | Step | Tx Hash | CCDExplorer Testnet | CCDScan Testnet |
 |---|---|---|---|
-| 1. Mock-ID Testnet Account Creation | `dc61dbd739d6950c...54d826fd` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/dc61dbd739d6950cc83a5266082bfc69da3f3894fb6e266250d767df54d826fd) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=dc61dbd739d6950cc83a5266082bfc69da3f3894fb6e266250d767df54d826fd) |
+| 1. Mock-ID Sponsor Account Creation | `dc61dbd739d6950c...54d826fd` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/dc61dbd739d6950cc83a5266082bfc69da3f3894fb6e266250d767df54d826fd) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=dc61dbd739d6950cc83a5266082bfc69da3f3894fb6e266250d767df54d826fd) |
 | 2. Free Testnet Faucet Drop (20,000 CCD) | `f0ed7e55b90235a6...01e46d53` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/f0ed7e55b90235a63d6c44236e0f3c8689c949a18c3b4c52c4780f8401e46d53) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=f0ed7e55b90235a63d6c44236e0f3c8689c949a18c3b4c52c4780f8401e46d53) |
 | 3. CIS-8004 `register` (Mint Agent `#1726`) | `b46c73455dce4105...ad6ee5e7` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/b46c73455dce4105f35e79105df8b890a8acfc6358f20e336f8749aadd6ee5e7) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=b46c73455dce4105f35e79105df8b890a8acfc6358f20e336f8749aadd6ee5e7) |
-| 4. CIS-8004 `setAgentURI` (Pin Verified-by-Concordium Badge, immutable SHA) | `3bbf223914e75fc2...6fec4794` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/3bbf223914e75fc2535eeb9f297c32fa3052626105cc33398a2dab2e6fec4794) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=3bbf223914e75fc2535eeb9f297c32fa3052626105cc33398a2dab2e6fec4794) |
+| 4. CIS-8004 `setAgentURI` (Pin Verified-by-Concordium Badge) | `3bbf223914e75fc2...6fec4794` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/3bbf223914e75fc2535eeb9f297c32fa3052626105cc33398a2dab2e6fec4794) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=3bbf223914e75fc2535eeb9f297c32fa3052626105cc33398a2dab2e6fec4794) |
+| 5. Mock-ID Client Agent Account (`credNumber: 1`) | `dabbae0b739a3386...addab258` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/dabbae0b739a3386be7f1fcdcd27c888bad3cb08b03fb8b70965e579addab258) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=dabbae0b739a3386be7f1fcdcd27c888bad3cb08b03fb8b70965e579addab258) |
+| 6. **Protocol 10 Sponsored x402 Payment** (`0.1 CCD`, **0 CCD client gas**, memo `ch-audit:v1:03e016f2...`) | `e83fa1c56be7115b...99faf0f6` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/e83fa1c56be7115bfb2c07d04484255599603698192d33f2d08a7b6199faf0f6) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=e83fa1c56be7115bfb2c07d04484255599603698192d33f2d08a7b6199faf0f6) |
+| 7. **On-Chain Audit Log (`RegisterData`)** (memo `ch-audit:v1:b37fe18b...`) | `34213856a250ab88...20d9dc46` | [View on CCDExplorer](https://ccdexplorer.io/testnet/transaction/34213856a250ab88707b2d001d5fd6f7efc545d5733634d3eeac682520d9dc46) | [View on CCDScan](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=34213856a250ab88707b2d001d5fd6f7efc545d5733634d3eeac682520d9dc46) |
 
 ## Why This End-to-End Flow
 
@@ -53,13 +56,13 @@ The [Concordium hackathon brief](https://www.concordium.com/article/concordium-t
 +--------------------------------------------------------------------------------------+
 ```
 
-## What Works in `v0.2.0`
+## What Works in `v0.3.0`
 
 - **Live Registered CIS-8004 Agent `#1726`** on Concordium testnet (`<12802, 0>`) owned by our mock-identity testnet account (`478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P`, funded with free faucet CCD).
-- **Verified-by-Concordium A2A Badge** (`JyP9XUPBKKFFfuT9d642p`) embedded in [`agent-card.json`](./agent-card.json), pinned on-chain via `CIS-8004.setAgentURI`, and verified live via `npm run badge:check` and `npm test`.
-- **Live Concordium Testnet Registry MCP Client** ([`src/concordium-mcp.mjs`](./src/concordium-mcp.mjs)) querying `network_status`, `contract_info`, `agent_of`, `agent_history`, `check_badge`, `verify_agent_card`, `build_register`, and `build_set_agent_uri`.
-- **Read-Only CipherHouse x402 Discovery Bridge** ([`src/x402-bridge.mjs`](./src/x402-bridge.mjs)) inspecting live endpoints from `https://cipherhouse-x402-api.pages.dev`.
-- **Hash-Chained Audit Log & Explorer Link Builder** ([`src/audit-log.mjs`](./src/audit-log.mjs)) producing deterministic `ch-audit:v1:<hash>` memos and CCDExplorer / CCDScan testnet URLs.
+- **Verified-by-Concordium A2A Badge** (`JyP9XUPBKKFFfuT9d642p`) embedded in [`agent-card.json`](./agent-card.json), pinned on-chain via `CIS-8004.setAgentURI`, and verified live via `npm run badge:check` (`badge_valid: true`, 15/15 checks).
+- **Protocol 10 Sponsored-Fee x402 Resource Server & Facilitator** ([`src/concordium-x402.mjs`](./src/concordium-x402.mjs), [`src/resource-server.mjs`](./src/resource-server.mjs)) wrapping the live CipherHouse x402 API (read-only) with HTTP `402 Payment Required` challenges and Protocol 10 `AccountTransactionV1` sponsor co-signing (**0 CCD gas paid by the client agent**).
+- **Verifiable On-Chain Audit Memos** (`ch-audit:v1:<hash>`) anchored both inside the sponsored `TransferWithMemo` payment and as a dedicated `RegisterData` transaction on Concordium testnet, inspectable on CCDExplorer and CCDScan.
+- **Full Automated Test Suite** (`npm test` — 8/8 passing against local x402 HTTP flow + live Concordium testnet registry, badge, sponsored payment tx, and `RegisterData` audit tx).
 
 ## How to Run
 
