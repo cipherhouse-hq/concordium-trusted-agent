@@ -1,6 +1,6 @@
 {
   "name": "concordium-trusted-agent",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "CipherHouse accountable AI agent for the Concordium Trusted Agents Hackathon: CIS-8004/ERC-8004 Agent Registry, x402 payments on Concordium testnet, and verifiable CCDExplorer audit logs.",
   "type": "module",
   "license": "MIT",

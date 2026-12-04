@@ -1,10 +1,15 @@
 # Concordium Trusted Agent (CipherHouse)
 
-An accountable AI agent that wraps the live [CipherHouse x402 API](https://cipherhouse-x402-api.pages.dev) with a Concordium testnet CIS-8004 / ERC-8004 Agent Card, a Verified-by-Concordium badge, sponsored-fee x402 payments, and verifiable on-chain audit logs. Built for the [Concordium Trusted Agents Hackathon](https://www.encodeclub.com/programmes/concordium-trusted-agents-hackathon) (Encode Club x Concordium) using Concordium testnet only ($0 spend, free faucet CCD, mock identity provider only).
+An accountable AI agent that wraps the live [CipherHouse x402 API](https://cipherhouse-x402-api.pages.dev) with a Concordium testnet CIS-8004 / ERC-8004 Agent Card, a Verified-by-Concordium badge, Protocol 10 sponsored-fee x402 payments (0 CCD client gas), and verifiable on-chain audit memos. Built for the [Concordium Trusted Agents Hackathon](https://www.encodeclub.com/programmes/concordium-trusted-agents-hackathon) (Encode Club x Concordium) using Concordium testnet only ($0 spend, free faucet CCD, mock identity provider only).
 
-> **Status:** Work in progress (`v0.3.0` pre-release — **full end-to-end flow live on Concordium testnet**: CIS-8004 agent `#1726`, Verified-by-Concordium badge `JyP9XUPBKKFFfuT9d642p`, Protocol 10 sponsored-fee x402 settlement with 0 CCD client gas, and verifiable `ch-audit:v1` on-chain audit memos). Official hackathon submission deadline: **2026-12-09 23:59 UTC (2026-12-10 08:59 KST)**; CipherHouse target completion: **2026-12-09 18:00 KST**. See [docs/HACKATHON.md](./docs/HACKATHON.md) for full rules, judging criteria, and the delivery schedule.
+- **Live Interactive Demo ($0 Cloudflare Pages):** https://cipherhouse-concordium-agent.pages.dev
+- **Demo Video (1:06, 1280x720 MP4, local captures only):** [docs/demo.mp4](./docs/demo.mp4) · Captions: [docs/demo.srt](./docs/demo.srt) · Metadata: [docs/metadata.md](./docs/metadata.md)
+- **Mainnet Go-Live Plan:** [docs/MAINNET.md](./docs/MAINNET.md)
+- **Live Verified-by-Concordium Badge (`badge_valid: true`, 15/15):** https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XUPBKKFFfuT9d642p
 
-## Live Concordium Testnet Evidence (`v0.3.0`)
+> **Status:** **`v1.0.0` released** — full end-to-end flow live on Concordium testnet ahead of the **2026-12-09 23:59 UTC (2026-12-10 08:59 KST)** hackathon deadline. See [docs/HACKATHON.md](./docs/HACKATHON.md) for rules and judging criteria.
+
+## Live Concordium Testnet Evidence (`v1.0.0`)
 
 - **Sponsor / Facilitator & Agent Owner Account (Mock IDP):** `478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P`
 - **Calling AI Agent Client Account (Mock IDP, `credNumber: 1`):** `3SHb8NoTkQgji3jTcw3dkH7vvY48pQ4PATENdLHw3ukVerXDWf`
@@ -56,8 +61,9 @@ The [Concordium hackathon brief](https://www.concordium.com/article/concordium-t
 +--------------------------------------------------------------------------------------+
 ```
 
-## What Works in `v0.3.0`
+## What Works in `v1.0.0`
 
+- **Public Live Testnet Demo** at https://cipherhouse-concordium-agent.pages.dev (static console + Cloudflare Pages Function `/api/badge`, `/api/x402-challenge`, `/api/tx`, `/api/cipherhouse-data`; verified on desktop 1280px and 390px phone views: [desktop](./docs/screenshots/desktop-1280.png), [mobile](./docs/screenshots/mobile-390.png), [CCDExplorer](./docs/screenshots/ccdexplorer-settlement.png)).
 - **Live Registered CIS-8004 Agent `#1726`** on Concordium testnet (`<12802, 0>`) owned by our mock-identity testnet account (`478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P`, funded with free faucet CCD).
 - **Verified-by-Concordium A2A Badge** (`JyP9XUPBKKFFfuT9d642p`) embedded in [`agent-card.json`](./agent-card.json), pinned on-chain via `CIS-8004.setAgentURI`, and verified live via `npm run badge:check` (`badge_valid: true`, 15/15 checks).
 - **Protocol 10 Sponsored-Fee x402 Resource Server & Facilitator** ([`src/concordium-x402.mjs`](./src/concordium-x402.mjs), [`src/resource-server.mjs`](./src/resource-server.mjs)) wrapping the live CipherHouse x402 API (read-only) with HTTP `402 Payment Required` challenges and Protocol 10 `AccountTransactionV1` sponsor co-signing (**0 CCD gas paid by the client agent**).

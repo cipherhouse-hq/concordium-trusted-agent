@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:06,000
+CipherHouse Concordium Trusted Agent — CIS-8004 #1726, Verified-by-Concordium badge, Protocol 10 sponsored x402, and on-chain audit memos.
+
+2
+00:00:06,000 --> 00:00:18,000
+Step 1: Live Verified-by-Concordium badge check passes (15/15 checks) for token JyP9XUPBKKFFfuT9d642p on Concordium testnet.
+
+3
+00:00:18,000 --> 00:00:30,000
+Steps 2 to 5: HTTP 402 challenge leads to Protocol 10 sponsored settlement (0 CCD client gas), live CipherHouse data, and an on-chain audit memo.
+
+4
+00:00:30,000 --> 00:00:42,000
+CCDExplorer Testnet confirms Sponsored Account Transaction Success — sponsor pays the fee and ch-audit:v1 memo is recorded on-chain.
+
+5
+00:00:42,000 --> 00:00:54,000
+All 8 automated tests verify the live Concordium testnet registry, badge, sponsored payment transaction, and RegisterData audit log.
+
+6
+00:00:54,000 --> 00:01:06,000
+Try the live testnet demo at cipherhouse-concordium-agent.pages.dev and inspect the MIT-licensed repository on GitHub.
