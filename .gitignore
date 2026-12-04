@@ -1,0 +1,22 @@
+# Local secrets, wallets, and Concordium testnet key exports (NEVER commit)
+.env
+.env.*
+!.env.example
+*.export
+*.key
+*.pem
+*.p12
+*wallet*.json
+*secret*.json
+*mnemonic*
+*seed*
+secrets/
+keys/
+wallets/
+
+# Runtime / local logs
+audit-logs/*.jsonl
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

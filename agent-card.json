@@ -1,0 +1,73 @@
+{
+  "type": "agent",
+  "name": "CipherHouse Trusted x402 Agent",
+  "description": "Accountable market-intelligence and token-security agent backed by the live CipherHouse x402 API, registered on Concordium testnet (CIS-8004 / ERC-8004) with verifiable on-chain audit logs.",
+  "version": "0.1.0",
+  "active": true,
+  "url": "https://cipherhouse-x402-api.pages.dev",
+  "image": "https://cipherhouse-x402-api.pages.dev/og-1200x630.png",
+  "provider": {
+    "name": "CipherHouse",
+    "url": "https://cipherhouse-hq.github.io/",
+    "support_contact": "cipherhouse@ratingplay.cc"
+  },
+  "services": [
+    {
+      "name": "x402-api",
+      "endpoint": "https://cipherhouse-x402-api.pages.dev/.well-known/x402.json",
+      "version": "2.0"
+    },
+    {
+      "name": "openapi",
+      "endpoint": "https://cipherhouse-x402-api.pages.dev/openapi.json",
+      "version": "3.1"
+    },
+    {
+      "name": "concordium-agent-registry-mcp",
+      "endpoint": "https://agent-registry-mcp.concordium.com/mcp",
+      "version": "0.1.0"
+    }
+  ],
+  "supportedTrust": [
+    "concordium-verified-id",
+    "crypto-economic"
+  ],
+  "capabilities": {
+    "a2aVersion": "0.2",
+    "mcpVersion": "2024-11-05",
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://eips.ethereum.org/EIPS/eip-8004",
+        "required": true,
+        "description": "ERC-8004 / CIS-8004 Agent Registry identity card with SHA-256 on-chain metadata anchor"
+      },
+      {
+        "uri": "https://x402.org/spec/v2",
+        "required": true,
+        "description": "HTTP 402 pay-per-call agent settlement with Concordium testnet sponsored fees"
+      }
+    ]
+  },
+  "registrations": [
+    {
+      "standard": "ERC-8004",
+      "agentRegistry": "ccd:testnet/cis-8004:12802,0",
+      "agentId": null,
+      "status": "pending-testnet-mint"
+    }
+  ],
+  "concordium": {
+    "network": "testnet",
+    "canonical": true,
+    "contracts": {
+      "cis8": "12801,0",
+      "cis8004": "12802,0"
+    },
+    "explorer": {
+      "ccdexplorer": "https://ccdexplorer.io/testnet",
+      "ccdscan": "https://testnet.ccdscan.io"
+    }
+  }
+}
