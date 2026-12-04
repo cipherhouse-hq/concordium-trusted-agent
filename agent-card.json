@@ -2,7 +2,7 @@
   "type": "agent",
   "name": "CipherHouse Trusted x402 Agent",
   "description": "Accountable market-intelligence and token-security agent backed by the live CipherHouse x402 API, registered on Concordium testnet (CIS-8004 / ERC-8004) with verifiable on-chain audit logs.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "active": true,
   "url": "https://cipherhouse-x402-api.pages.dev",
   "image": "https://cipherhouse-x402-api.pages.dev/og-1200x630.png",
@@ -47,27 +47,38 @@
         "uri": "https://x402.org/spec/v2",
         "required": true,
         "description": "HTTP 402 pay-per-call agent settlement with Concordium testnet sponsored fees"
+      },
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XUPBKKFFfuT9d642p",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XUPBKKFFfuT9d642p",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
       }
     ]
   },
   "registrations": [
     {
       "standard": "ERC-8004",
-      "agentRegistry": "ccd:testnet/cis-8004:12802,0",
-      "agentId": null,
-      "status": "pending-testnet-mint"
+      "agentId": 1726,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+      "agentWallet": "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P"
     }
-  ],
-  "concordium": {
-    "network": "testnet",
-    "canonical": true,
-    "contracts": {
-      "cis8": "12801,0",
-      "cis8004": "12802,0"
-    },
-    "explorer": {
-      "ccdexplorer": "https://ccdexplorer.io/testnet",
-      "ccdscan": "https://testnet.ccdscan.io"
-    }
-  }
+  ]
 }
