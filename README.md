@@ -32,8 +32,8 @@ An accountable AI agent that wraps the live [CipherHouse x402 API](https://ciphe
 The [Concordium hackathon brief](https://www.concordium.com/article/concordium-trusted-agents-hackathon-encode-club) prioritizes **integration depth**, **real product usage**, and a **credible path to production** by taking an agent/API that already runs and making it accountable. CipherHouse already runs a live x402 market-intelligence and token-security API (`https://cipherhouse-x402-api.pages.dev`), so wrapping it with one tight accountability loop directly hits every core Concordium pillar:
 
 1. **Verifiable Identity (CIS-8004 / ERC-8004 + Verified-by-Concordium Badge):** Registered on Concordium testnet (`<12802, 0>`, token `#1726`, badge `JyP9XUPBKKFFfuT9d642p`) with a SHA-256 metadata anchor verified through Concordium's hosted Agent Registry MCP server.
-2. **Sponsored-Fee x402 Payments (`v0.3.0` next):** Pair x402 pay-per-call HTTP challenges with Concordium testnet sponsored settlement so client agents do not need to manage native gas tokens.
-3. **Verifiable Audit Logs (`v0.3.0` next):** Emit hash-chained audit entries anchored to Concordium testnet transaction memos inspectable on [CCDExplorer Testnet](https://ccdexplorer.io/testnet) and [CCDScan Testnet](https://testnet.ccdscan.io/).
+2. **Sponsored-Fee x402 Payments (live on testnet):** The resource server answers HTTP `402` with a Concordium payment requirement, and our facilitator co-signs the client's `TransferWithMemo` as Protocol 10 sponsor, so the calling agent pays 0 CCD in gas ([payment tx](https://ccdexplorer.io/testnet/transaction/e83fa1c56be7115bfb2c07d04484255599603698192d33f2d08a7b6199faf0f6)).
+3. **Verifiable Audit Logs (live on testnet):** Each paid call adds a hash-chained audit entry whose hash is anchored in the payment memo and in a separate `RegisterData` transaction (`ch-audit:v1:<hash>`), inspectable on [CCDExplorer Testnet](https://ccdexplorer.io/testnet) and [CCDScan Testnet](https://testnet.ccdscan.io/) ([audit tx](https://ccdexplorer.io/testnet/transaction/34213856a250ab88707b2d001d5fd6f7efc545d5733634d3eeac682520d9dc46)).
 
 ## Architecture
 
